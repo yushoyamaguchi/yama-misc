@@ -92,7 +92,7 @@ topology:
       - ip link set vrf1 up
       - ip link set net1 master vrf1
       - ip addr add 10.11.0.1/24 dev net1
-      - ip sr tunsrc set 2001:db8:f:1::0
+      - ip sr tunsrc set 2001:db8:f001::0
       - ip -6 rule add to 2001:db8::/32 pref 10 table main
       - touch /etc/frr/vtysh.conf
       - chown frr:frr /etc/frr/vtysh.conf
@@ -111,8 +111,9 @@ topology:
       - vtysh -c "conf t" -c "debug bgp vpn leak-from-vrf"
       - vtysh -c "conf t" -c "debug bgp vpn leak-to-vrf"
       - vtysh -c "conf t" -c "debug bgp vpn rmap-event"
-      - vtysh -c "conf t" -c "segment-routing" -c "srv6" -c "locators" -c "locator default" -c "prefix 2001:db8:f:1::/64"
-      - vtysh -c "conf t" -c "ipv6 route 2001:db8:f:1::/64 Null0"
+      - vtysh -c "conf t" -c "segment-routing" -c "srv6" -c "locators" -c "locator default" -c "prefix 2001:db8:f001::/48"
+      - vtysh -c "conf t" -c "segment-routing" -c "srv6" -c "locators" -c "locator default" -c "format usid-f3216"
+      - vtysh -c "conf t" -c "ipv6 route 2001:db8:f001::/48 Null0"
       - vtysh -c "conf t" -c "router bgp 11" -c "bgp router-id 11.11.11.11"
       - vtysh -c "conf t" -c "router bgp 11" -c "no bgp ebgp-requires-policy"
       - vtysh -c "conf t" -c "router bgp 11" -c "neighbor PEER peer-group"
@@ -126,7 +127,7 @@ topology:
       - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv4 unicast" -c "redistribute connected"
       - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv4 unicast" -c "neighbor PEER activate"
       - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv6 unicast" -c "redistribute connected"
-      - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv6 unicast" -c "network 2001:db8:f:1::/64"
+      - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv6 unicast" -c "network 2001:db8:f001::/48"
       - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv6 unicast" -c "neighbor PEER activate"
       - vtysh -c "conf t" -c "router bgp 11" -c "address-family ipv4 vpn" -c "neighbor PE activate"
       - vtysh -c "conf t" -c "router bgp 11 vrf vrf1" -c "bgp router-id 11.11.11.11"
@@ -170,7 +171,7 @@ topology:
       - ip link set vrf1 up
       - ip link set net1 master vrf1
       - ip addr add 10.12.0.1/24 dev net1
-      - ip sr tunsrc set 2001:db8:f:2::0
+      - ip sr tunsrc set 2001:db8:f002::0
       - ip -6 rule add to 2001:db8::/32 pref 10 table main
       - touch /etc/frr/vtysh.conf
       - chown frr:frr /etc/frr/vtysh.conf
@@ -189,8 +190,9 @@ topology:
       - vtysh -c "conf t" -c "debug bgp vpn leak-from-vrf"
       - vtysh -c "conf t" -c "debug bgp vpn leak-to-vrf"
       - vtysh -c "conf t" -c "debug bgp vpn rmap-event"
-      - vtysh -c "conf t" -c "segment-routing" -c "srv6" -c "locators" -c "locator default" -c "prefix 2001:db8:f:2::/64"
-      - vtysh -c "conf t" -c "ipv6 route 2001:db8:f:2::/64 Null0"
+      - vtysh -c "conf t" -c "segment-routing" -c "srv6" -c "locators" -c "locator default" -c "prefix 2001:db8:f002::/48"
+      - vtysh -c "conf t" -c "segment-routing" -c "srv6" -c "locators" -c "locator default" -c "format usid-f3216"
+      - vtysh -c "conf t" -c "ipv6 route 2001:db8:f002::/48 Null0"
       - vtysh -c "conf t" -c "router bgp 12" -c "bgp router-id 12.12.12.12"
       - vtysh -c "conf t" -c "router bgp 12" -c "no bgp ebgp-requires-policy"
       - vtysh -c "conf t" -c "router bgp 12" -c "neighbor PEER peer-group"
@@ -204,7 +206,7 @@ topology:
       - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv4 unicast" -c "redistribute connected"
       - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv4 unicast" -c "neighbor PEER activate"
       - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv6 unicast" -c "redistribute connected"
-      - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv6 unicast" -c "network 2001:db8:f:2::/64"
+      - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv6 unicast" -c "network 2001:db8:f002::/48"
       - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv6 unicast" -c "neighbor PEER activate"
       - vtysh -c "conf t" -c "router bgp 12" -c "address-family ipv4 vpn" -c "neighbor PE activate"
       - vtysh -c "conf t" -c "router bgp 12 vrf vrf1" -c "bgp router-id 12.12.12.12"
