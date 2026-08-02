@@ -17,7 +17,7 @@ spec:
       - name: nginx1
         image: docker.io/library/my-netshoot-nginx:v2
         imagePullPolicy: IfNotPresent
-        command: ["/bin/bash", "-c", "iptables -A INPUT -p tcp --dport 55555 -j REJECT --reject-with icmp-port-unreachable; ip link set eth0 mtu 600 && exec nginx -g 'daemon off;'"]
+        command: ["/bin/bash", "-c", "iptables -A INPUT -p tcp --dport 55550:55559 -j REJECT --reject-with icmp-port-unreachable; ip link set eth0 mtu 600 && exec nginx -g 'daemon off;'"]
         securityContext:
           privileged: true
 
@@ -43,12 +43,84 @@ spec:
       port: 80
       targetPort: 80
       protocol: TCP
-    - name: tcp-test
+    - name: tcp-55550
+      port: 55550
+      targetPort: 55550
+      protocol: TCP
+    - name: tcp-55551
+      port: 55551
+      targetPort: 55551
+      protocol: TCP
+    - name: tcp-55552
+      port: 55552
+      targetPort: 55552
+      protocol: TCP
+    - name: tcp-55553
+      port: 55553
+      targetPort: 55553
+      protocol: TCP
+    - name: tcp-55554
+      port: 55554
+      targetPort: 55554
+      protocol: TCP
+    - name: tcp-55555
       port: 55555
       targetPort: 55555
       protocol: TCP
-    - name: udp-test
+    - name: tcp-55556
+      port: 55556
+      targetPort: 55555
+      protocol: TCP
+    - name: tcp-55557
+      port: 55557
+      targetPort: 55555
+      protocol: TCP
+    - name: tcp-55558
+      port: 55558
+      targetPort: 55555
+      protocol: TCP
+    - name: tcp-55559
+      port: 55559
+      targetPort: 55555
+      protocol: TCP
+    - name: udp-55550
+      port: 55550
+      targetPort: 55550
+      protocol: UDP
+    - name: udp-55551
+      port: 55551
+      targetPort: 55551
+      protocol: UDP
+    - name: udp-55552
+      port: 55552
+      targetPort: 55552
+      protocol: UDP
+    - name: udp-55553
+      port: 55553
+      targetPort: 55553
+      protocol: UDP
+    - name: udp-55554
+      port: 55554
+      targetPort: 55554
+      protocol: UDP
+    - name: udp-55555
       port: 55555
+      targetPort: 55555
+      protocol: UDP
+    - name: udp-55556
+      port: 55556
+      targetPort: 55555
+      protocol: UDP
+    - name: udp-55557
+      port: 55557
+      targetPort: 55555
+      protocol: UDP
+    - name: udp-55558
+      port: 55558
+      targetPort: 55555
+      protocol: UDP
+    - name: udp-55559
+      port: 55559
       targetPort: 55555
       protocol: UDP
   selector:
