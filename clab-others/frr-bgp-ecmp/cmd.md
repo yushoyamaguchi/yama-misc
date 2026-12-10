@@ -33,6 +33,23 @@ vtysh -c 'show watchfrr'
 - `-9` でいきなり落とすと NOTIFICATION が送られないので、r2 側は Graceful Restart の helper として動き、r1 からの経路を stale で保持する。
 - `frrinit.sh restart` や watchfrr の kill はやらない。このコンテナでは watchfrr がメインプロセスなので、コンテナごと止まる。
 
+## systemctl restart frr 相当（全デーモンを SIGTERM で再起動）
+
+watchfrr 以外のデーモンを SIGTERM（`-9` ではない）で落とすと、watchfrr が `restart all` で全部起動し直す。
+
+```sh
+kill $(pidof mgmtd zebra bgpd staticd)
+
+# 戻ったか確認
+pidof mgmtd zebra bgpd staticd
+ip -6 route show proto bgp    # 停止中もカーネル経路は残る
+```
+
+- SIGTERM なので zebra の `-r`（終了時にカーネル経路を残す）が効き、起動後は `-K 30` に従って古い経路を片付ける。
+- BGP の相手側ノードは Graceful Restart の helper として、経路を stale で保持する。
+- watchfrr は前回の起動から 60 秒以内だと次の起動を待たせるので、kill してから起動し直すまで最大 1 分ほどかかる。
+- watchfrr 自身は再起動しない（落とすとコンテナごと止まる）。
+
 ## 参考: セッションだけ張り直す（デーモンは落とさない）
 
 ```sh
