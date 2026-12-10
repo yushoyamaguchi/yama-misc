@@ -12,6 +12,7 @@ topology:
     binds:
       - ./daemons:/etc/frr/daemons
       - ./vtysh.conf:/etc/frr/vtysh.conf
+      - ./docker-start:/usr/lib/frr/docker-start
   nodes:
     r1:
       binds:
