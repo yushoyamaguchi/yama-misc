@@ -1,0 +1,50 @@
+# r1 から r2 との BGP peer を操作するコマンド
+
+r1 の中で実行する前提。r2 は r1 から見て `neighbor eth1`、自分の AS は 65001。
+
+```sh
+sudo docker exec -it clab-frr-bgp-ecmp-r1 bash
+```
+
+## shutdown
+
+```sh
+vtysh -c 'conf t' -c 'router bgp 65001' -c 'neighbor eth1 shutdown'
+```
+
+## no shutdown
+
+```sh
+vtysh -c 'conf t' -c 'router bgp 65001' -c 'no neighbor eth1 shutdown'
+```
+
+## restart（bgpd デーモンの再起動）
+
+bgpd を kill すると、常駐している watchfrr が検知して自動で起動し直す。
+
+```sh
+kill -9 $(pidof bgpd)
+
+# 戻ったか確認（pid が変わっていれば再起動済み）
+pidof bgpd
+vtysh -c 'show watchfrr'
+```
+
+- `-9` でいきなり落とすと NOTIFICATION が送られないので、r2 側は Graceful Restart の helper として動き、r1 からの経路を stale で保持する。
+- `frrinit.sh restart` や watchfrr の kill はやらない。このコンテナでは watchfrr がメインプロセスなので、コンテナごと止まる。
+
+## 参考: セッションだけ張り直す（デーモンは落とさない）
+
+```sh
+vtysh -c 'clear bgp ipv6 unicast eth1'        # hard reset
+vtysh -c 'clear bgp ipv6 unicast eth1 soft'   # soft reset（経路の再交換だけ）
+```
+
+## 状態確認
+
+```sh
+vtysh -c 'show bgp ipv6 unicast summary'
+vtysh -c 'show bgp ipv6 unicast fd00::100/128'
+vtysh -c 'show bgp neighbors eth1 graceful-restart'
+ip -6 route show fd00::100
+```
