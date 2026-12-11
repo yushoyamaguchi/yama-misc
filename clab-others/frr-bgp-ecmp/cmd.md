@@ -1,6 +1,6 @@
 # r1 から r2 との BGP peer を操作するコマンド
 
-r1 の中で実行する前提。r2 は r1 から見て `neighbor eth1`、自分の AS は 65001。
+r1 の中で実行する前提。r2 は r1 から見て `neighbor fd12::2`、自分の AS は 65001。
 
 ```sh
 sudo docker exec -it clab-frr-bgp-ecmp-r1 bash
@@ -9,13 +9,13 @@ sudo docker exec -it clab-frr-bgp-ecmp-r1 bash
 ## shutdown
 
 ```sh
-vtysh -c 'conf t' -c 'router bgp 65001' -c 'neighbor eth1 shutdown'
+vtysh -c 'conf t' -c 'router bgp 65001' -c 'neighbor fd12::2 shutdown'
 ```
 
 ## no shutdown
 
 ```sh
-vtysh -c 'conf t' -c 'router bgp 65001' -c 'no neighbor eth1 shutdown'
+vtysh -c 'conf t' -c 'router bgp 65001' -c 'no neighbor fd12::2 shutdown'
 ```
 
 ## restart（bgpd デーモンの再起動）
@@ -53,8 +53,8 @@ ip -6 route show proto bgp    # 停止中もカーネル経路は残る
 ## 参考: セッションだけ張り直す（デーモンは落とさない）
 
 ```sh
-vtysh -c 'clear bgp ipv6 unicast eth1'        # hard reset
-vtysh -c 'clear bgp ipv6 unicast eth1 soft'   # soft reset（経路の再交換だけ）
+vtysh -c 'clear bgp ipv6 unicast fd12::2'        # hard reset
+vtysh -c 'clear bgp ipv6 unicast fd12::2 soft'   # soft reset（経路の再交換だけ）
 ```
 
 ## 状態確認
@@ -62,6 +62,6 @@ vtysh -c 'clear bgp ipv6 unicast eth1 soft'   # soft reset（経路の再交換�
 ```sh
 vtysh -c 'show bgp ipv6 unicast summary'
 vtysh -c 'show bgp ipv6 unicast fd00::100/128'
-vtysh -c 'show bgp neighbors eth1 graceful-restart'
+vtysh -c 'show bgp neighbors fd12::2 graceful-restart'
 ip -6 route show fd00::100
 ```

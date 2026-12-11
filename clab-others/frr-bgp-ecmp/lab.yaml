@@ -1,9 +1,9 @@
 # r1 から見て、r2 / r3 が同じ anycast prefix (fd00::100/128) を BGP で広告
 # -> r1 に 2 本の nexthop を持つ ECMP ルートが入る
 #
-#            eth1 -- eth1  r2 (AS65002, lo fd00::2, anycast fd00::100)
+#   fd12::1  eth1 -- eth1  fd12::2  r2 (AS65002, lo fd00::2, anycast fd00::100)
 #   r1 (AS65001)
-#            eth2 -- eth1  r3 (AS65003, lo fd00::3, anycast fd00::100)
+#   fd13::1  eth2 -- eth1  fd13::3  r3 (AS65003, lo fd00::3, anycast fd00::100)
 name: frr-bgp-ecmp
 topology:
   defaults:
@@ -19,12 +19,18 @@ topology:
         - ./r1/frr.conf:/etc/frr/frr.conf
       exec:
         - sysctl -w net.ipv6.fib_multipath_hash_policy=1   # L4 (5-tuple) hash
+        - ip -6 addr add fd12::1/64 dev eth1 nodad
+        - ip -6 addr add fd13::1/64 dev eth2 nodad
     r2:
       binds:
         - ./r2/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip -6 addr add fd12::2/64 dev eth1 nodad
     r3:
       binds:
         - ./r3/frr.conf:/etc/frr/frr.conf
+      exec:
+        - ip -6 addr add fd13::3/64 dev eth1 nodad
   links:
     - endpoints: ["r1:eth1", "r2:eth1"]
     - endpoints: ["r1:eth2", "r3:eth1"]

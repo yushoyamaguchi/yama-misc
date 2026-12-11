@@ -1,6 +1,6 @@
 # frr-bgp-ecmp
 
-FRR + eBGP (unnumbered, IPv6 only) で ECMP を確認する 3 ノード構成。Graceful Restart 有効。
+FRR + eBGP (IPv6 only, リンクに fd12::/64・fd13::/64 を振って numbered で peer) で ECMP を確認する 3 ノード構成。Graceful Restart 有効。
 
 ```
             eth1 ---- eth1  r2 (AS65002, lo fd00::2 + anycast fd00::100)
