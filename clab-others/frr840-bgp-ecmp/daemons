@@ -1,0 +1,8 @@
+zebra=yes
+bgpd=yes
+staticd=yes
+vtysh_enable=yes
+frr_profile="traditional"
+zebra_options="  -A 127.0.0.1 -s 90000000 -r -K 30"
+bgpd_options="   -A 127.0.0.1"
+staticd_options="-A 127.0.0.1"
