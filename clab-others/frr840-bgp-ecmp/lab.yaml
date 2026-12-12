@@ -1,9 +1,9 @@
 # r1 から見て、r2 / r3 が同じ anycast prefix (fd00::100/128) を BGP で広告
 # -> r1 に 2 本の nexthop を持つ ECMP ルートが入る
 #
-#   fd12::1  eth1 -- eth1  fd12::2  r2 (AS65002, lo fd00::2, anycast fd00::100)
+#   fd12::1  eth1 -- eth1  fd12::2  r2 (AS65002, lo fd00::2, 広告は anycast fd00::100 のみ)
 #   r1 (AS65001)
-#   fd13::1  eth2 -- eth1  fd13::3  r3 (AS65003, lo fd00::3, anycast fd00::100)
+#   fd13::1  eth2 -- eth1  fd13::3  r3 (AS65003, lo fd00::3, 広告は anycast fd00::100 のみ)
 name: frr840-bgp-ecmp
 topology:
   defaults:

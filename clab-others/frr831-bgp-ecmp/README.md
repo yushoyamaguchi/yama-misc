@@ -5,12 +5,13 @@
 FRR + eBGP (IPv6 only, リンクに fd12::/64・fd13::/64 を振って numbered で peer) で ECMP を確認する 3 ノード構成。Graceful Restart 有効。
 
 ```
-            eth1 ---- eth1  r2 (AS65002, lo fd00::2 + anycast fd00::100)
+            eth1 ---- eth1  r2 (AS65002, lo fd00::2, 広告は anycast fd00::100 のみ)
  r1 (AS65001)
- lo fd00::1  eth2 ---- eth1  r3 (AS65003, lo fd00::3 + anycast fd00::100)
+ lo fd00::1  eth2 ---- eth1  r3 (AS65003, lo fd00::3, 広告は anycast fd00::100 のみ)
 ```
 
 - r2 / r3 が同じ `fd00::100/128` を広告し、r1 に nexthop 2 本の ECMP ルートが入る
+- r2 / r3 が広告するのは `fd00::100/128` だけ（tb7/tb9 で default 経路 1 本だけを受けているのに合わせている）。lo の fd00::2 / fd00::3 も広告すると、同じ nexthop を 1 本だけで使う経路が ECMP の前後に入り、nexthop ID の並びが毎回「混在」になってしまう
 - AS が違うので r1 に `bgp bestpath as-path multipath-relax` が必要
 - r1 は `net.ipv6.fib_multipath_hash_policy=1`（L4 ハッシュ）にしてあるので、ポートでパスが分かれる
 - 全ノード `bgp graceful-restart`
