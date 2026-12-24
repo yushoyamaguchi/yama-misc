@@ -1,0 +1,101 @@
+---
+ext1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.19
+ext2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.15
+ext3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.10
+fa1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.18
+fa2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.11
+fa3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.23
+fb1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.13
+fb2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.20
+fb3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.7
+fc1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+top1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.24
+top2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.8
+top3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.17
+va1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.16
+va2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+va3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.9
+vb1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.21
+vb2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.12
+vb3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.14
+vc1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.22

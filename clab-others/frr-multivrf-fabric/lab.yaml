@@ -1,0 +1,97 @@
+# gen.py で生成
+name: mvf
+topology:
+  defaults:
+    kind: linux
+    image: quay.io/frrouting/frr:10.5.0
+    binds:
+      - ./daemons:/etc/frr/daemons
+      - ./vtysh.conf:/etc/frr/vtysh.conf
+    exec:
+      - ip route del default   # mgmt の default を消して BGP の default を使う
+  nodes:
+    ext1:
+      binds:
+        - ./cfg/ext1/frr.conf:/etc/frr/frr.conf
+    top1:
+      binds:
+        - ./cfg/top1/frr.conf:/etc/frr/frr.conf
+    ext2:
+      binds:
+        - ./cfg/ext2/frr.conf:/etc/frr/frr.conf
+    top2:
+      binds:
+        - ./cfg/top2/frr.conf:/etc/frr/frr.conf
+    ext3:
+      binds:
+        - ./cfg/ext3/frr.conf:/etc/frr/frr.conf
+    top3:
+      binds:
+        - ./cfg/top3/frr.conf:/etc/frr/frr.conf
+    fa1:
+      binds:
+        - ./cfg/fa1/frr.conf:/etc/frr/frr.conf
+    va1:
+      binds:
+        - ./cfg/va1/frr.conf:/etc/frr/frr.conf
+    fa2:
+      binds:
+        - ./cfg/fa2/frr.conf:/etc/frr/frr.conf
+    va2:
+      binds:
+        - ./cfg/va2/frr.conf:/etc/frr/frr.conf
+    fa3:
+      binds:
+        - ./cfg/fa3/frr.conf:/etc/frr/frr.conf
+    va3:
+      binds:
+        - ./cfg/va3/frr.conf:/etc/frr/frr.conf
+    fb1:
+      binds:
+        - ./cfg/fb1/frr.conf:/etc/frr/frr.conf
+    vb1:
+      binds:
+        - ./cfg/vb1/frr.conf:/etc/frr/frr.conf
+    fb2:
+      binds:
+        - ./cfg/fb2/frr.conf:/etc/frr/frr.conf
+    vb2:
+      binds:
+        - ./cfg/vb2/frr.conf:/etc/frr/frr.conf
+    fb3:
+      binds:
+        - ./cfg/fb3/frr.conf:/etc/frr/frr.conf
+    vb3:
+      binds:
+        - ./cfg/vb3/frr.conf:/etc/frr/frr.conf
+    fc1:
+      binds:
+        - ./cfg/fc1/frr.conf:/etc/frr/frr.conf
+    vc1:
+      binds:
+        - ./cfg/vc1/frr.conf:/etc/frr/frr.conf
+  links:
+    - endpoints: ["ext1:eth1", "top1:eth1"]
+    - endpoints: ["top1:eth2", "fa1:eth1"]
+    - endpoints: ["top1:eth3", "fb1:eth1"]
+    - endpoints: ["top1:eth4", "fc1:eth1"]
+    - endpoints: ["fa1:eth2", "va1:eth1"]
+    - endpoints: ["fb1:eth2", "vb1:eth1"]
+    - endpoints: ["fa1:eth3", "fb1:eth3"]
+    - endpoints: ["ext2:eth1", "top2:eth1"]
+    - endpoints: ["top2:eth2", "fa2:eth1"]
+    - endpoints: ["top2:eth3", "fb2:eth1"]
+    - endpoints: ["top2:eth4", "fc1:eth2"]
+    - endpoints: ["fa2:eth2", "va2:eth1"]
+    - endpoints: ["fb2:eth2", "vb2:eth1"]
+    - endpoints: ["fa2:eth3", "fb2:eth3"]
+    - endpoints: ["ext3:eth1", "top3:eth1"]
+    - endpoints: ["top3:eth2", "fa3:eth1"]
+    - endpoints: ["top3:eth3", "fb3:eth1"]
+    - endpoints: ["top3:eth4", "fc1:eth3"]
+    - endpoints: ["fa3:eth2", "va3:eth1"]
+    - endpoints: ["fb3:eth2", "vb3:eth1"]
+    - endpoints: ["fa3:eth3", "fb3:eth3"]
+    - endpoints: ["fc1:eth4", "vc1:eth1"]
+    - endpoints: ["fa1:eth4", "fc1:eth5"]
+    - endpoints: ["fb1:eth4", "fc1:eth6"]

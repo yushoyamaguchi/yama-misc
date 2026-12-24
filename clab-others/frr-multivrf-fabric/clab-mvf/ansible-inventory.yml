@@ -1,0 +1,49 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-mvf-ext1:
+          ansible_host: 172.20.20.19
+        clab-mvf-ext2:
+          ansible_host: 172.20.20.15
+        clab-mvf-ext3:
+          ansible_host: 172.20.20.10
+        clab-mvf-fa1:
+          ansible_host: 172.20.20.18
+        clab-mvf-fa2:
+          ansible_host: 172.20.20.11
+        clab-mvf-fa3:
+          ansible_host: 172.20.20.23
+        clab-mvf-fb1:
+          ansible_host: 172.20.20.13
+        clab-mvf-fb2:
+          ansible_host: 172.20.20.20
+        clab-mvf-fb3:
+          ansible_host: 172.20.20.7
+        clab-mvf-fc1:
+          ansible_host: 172.20.20.6
+        clab-mvf-top1:
+          ansible_host: 172.20.20.24
+        clab-mvf-top2:
+          ansible_host: 172.20.20.8
+        clab-mvf-top3:
+          ansible_host: 172.20.20.17
+        clab-mvf-va1:
+          ansible_host: 172.20.20.16
+        clab-mvf-va2:
+          ansible_host: 172.20.20.5
+        clab-mvf-va3:
+          ansible_host: 172.20.20.9
+        clab-mvf-vb1:
+          ansible_host: 172.20.20.21
+        clab-mvf-vb2:
+          ansible_host: 172.20.20.12
+        clab-mvf-vb3:
+          ansible_host: 172.20.20.14
+        clab-mvf-vc1:
+          ansible_host: 172.20.20.22
